@@ -20,7 +20,7 @@ export default function WishlistPage() {
             <Heart size={48} className="text-gray-600 mx-auto mb-4" />
             <p className="text-white font-semibold text-lg">Aucun favori</p>
             <p className="text-gray-400 text-sm mt-2">Ajoutez des annonces à vos favoris depuis le coeur sur les cartes</p>
-            <Link to="/recherche" className="inline-block mt-4 bg-amber-400 text-black px-6 py-2 rounded-xl font-semibold text-sm hover:bg-amber-300 transition-all">
+            <Link to="/recherche" className="inline-block mt-4 bg-[#00abf0] text-black px-6 py-2 rounded-xl font-semibold text-sm hover:bg-amber-300 transition-all">
               Parcourir les annonces
             </Link>
           </div>

@@ -96,6 +96,15 @@ export const sendMessage = (convId, content) =>
 export const markRead = (convId) =>
   fetch(`${API_BASE}/messages/conversations/${convId}/read`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
 
+export const deleteMessage = (msgId, forEveryone = false) =>
+  fetch(`${API_BASE}/messages/${msgId}?for_everyone=${forEveryone}`, { method: 'DELETE', headers: getHeaders() }).then(handleResponse);
+
+export const getUnreadCount = () =>
+  fetch(`${API_BASE}/messages/unread-count`, { headers: getHeaders() }).then(handleResponse);
+
+export const updateLastSeen = () =>
+  fetch(`${API_BASE}/users/last-seen`, { method: 'POST', headers: getHeaders() }).then(handleResponse);
+
 // Users
 export const getUser = (id) =>
   fetch(`${API_BASE}/users/${id}`, { headers: getHeaders() }).then(handleResponse);
@@ -105,6 +114,15 @@ export const getAllUsers = () =>
 
 export const verifyUser = (id) =>
   fetch(`${API_BASE}/users/${id}/verify`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
+
+export const banUser = (id) =>
+  fetch(`${API_BASE}/users/${id}/ban`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
+
+export const unbanUser = (id) =>
+  fetch(`${API_BASE}/users/${id}/unban`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
+
+export const certifyUser = (id) =>
+  fetch(`${API_BASE}/users/${id}/certify`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
 
 export const deleteUser = (id) =>
   fetch(`${API_BASE}/users/${id}`, { method: 'DELETE', headers: getHeaders() }).then(handleResponse);
@@ -130,6 +148,15 @@ export const getAdminStats = () =>
 
 export const getAdminListings = () =>
   fetch(`${API_BASE}/admin/listings`, { headers: getHeaders() }).then(handleResponse);
+
+export const adminUpdateListingStatus = (id, status) =>
+  fetch(`${API_BASE}/admin/listings/${id}/status?status=${status}`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
+
+export const featureListing = (id, featured = true) =>
+  fetch(`${API_BASE}/admin/listings/${id}/feature?featured=${featured}`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
+
+export const resolveReport = (id) =>
+  fetch(`${API_BASE}/admin/reports/${id}/resolve`, { method: 'PATCH', headers: getHeaders() }).then(handleResponse);
 
 export const seedCategories = () =>
   fetch(`${API_BASE}/admin/seed-categories`, { method: 'POST', headers: getHeaders() }).then(handleResponse);

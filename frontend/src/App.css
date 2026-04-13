@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+:root {
+  --primary: #00abf0;
+  --primary-hover: #00c4ff;
+  --primary-light: rgba(0, 171, 240, 0.12);
+  --primary-border: rgba(0, 171, 240, 0.3);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

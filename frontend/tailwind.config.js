@@ -7,6 +7,11 @@ module.exports = {
   ],
   theme: {
   	extend: {
+  		colors: {
+  			primary: '#00abf0',
+  			'primary-hover': '#00c4ff',
+  			'primary-dark': '#0090cc',
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

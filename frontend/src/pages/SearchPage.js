@@ -82,20 +82,20 @@ export default function SearchPage() {
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && applySearch()}
               placeholder="Rechercher..."
-              className="w-full bg-[#161B22] border border-[#30363D] text-white pl-10 pr-4 py-3 rounded-xl outline-none focus:border-amber-400 transition-all placeholder-gray-500"
+              className="w-full bg-[#161B22] border border-[#30363D] text-white pl-10 pr-4 py-3 rounded-xl outline-none focus:border-[#00abf0] transition-all placeholder-gray-500"
               data-testid="search-input"
             />
           </div>
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all ${hasFilters ? 'bg-amber-400 text-black border-amber-400' : 'bg-[#161B22] border-[#30363D] text-gray-400 hover:text-white'}`}
+            className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all ${hasFilters ? 'bg-[#00abf0] text-black border-[#00abf0]' : 'bg-[#161B22] border-[#30363D] text-gray-400 hover:text-white'}`}
           >
             <SlidersHorizontal size={18} />
             <span className="text-sm font-medium hidden sm:block">Filtres</span>
           </button>
           <button
             onClick={applySearch}
-            className="bg-amber-400 text-black px-4 py-3 rounded-xl font-semibold text-sm hover:bg-amber-300 transition-all"
+            className="bg-[#00abf0] text-black px-4 py-3 rounded-xl font-semibold text-sm hover:bg-[#00c4ff] transition-all"
           >
             OK
           </button>
@@ -111,7 +111,7 @@ export default function SearchPage() {
                 <select
                   value={filters.category}
                   onChange={e => setFilters(p => ({ ...p, category: e.target.value }))}
-                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-amber-400 text-sm"
+                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-[#00abf0] text-sm"
                 >
                   <option value="">Toutes les catégories</option>
                   {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -124,7 +124,7 @@ export default function SearchPage() {
                   value={filters.location}
                   onChange={e => setFilters(p => ({ ...p, location: e.target.value }))}
                   placeholder="Ex: Kinshasa"
-                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-amber-400 text-sm placeholder-gray-600"
+                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-[#00abf0] text-sm placeholder-gray-600"
                 />
               </div>
               <div>
@@ -134,7 +134,7 @@ export default function SearchPage() {
                   value={filters.minPrice}
                   onChange={e => setFilters(p => ({ ...p, minPrice: e.target.value }))}
                   placeholder="0"
-                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-amber-400 text-sm placeholder-gray-600"
+                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-[#00abf0] text-sm placeholder-gray-600"
                 />
               </div>
               <div>
@@ -144,12 +144,12 @@ export default function SearchPage() {
                   value={filters.maxPrice}
                   onChange={e => setFilters(p => ({ ...p, maxPrice: e.target.value }))}
                   placeholder="999999"
-                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-amber-400 text-sm placeholder-gray-600"
+                  className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl outline-none focus:border-[#00abf0] text-sm placeholder-gray-600"
                 />
               </div>
             </div>
             <div className="flex gap-2 mt-3">
-              <button onClick={applySearch} className="flex-1 bg-amber-400 text-black py-2 rounded-xl font-semibold text-sm hover:bg-amber-300 transition-all">
+              <button onClick={applySearch} className="flex-1 bg-[#00abf0] text-black py-2 rounded-xl font-semibold text-sm hover:bg-[#00c4ff] transition-all">
                 Appliquer
               </button>
               <button onClick={clearFilters} className="flex-1 border border-[#30363D] text-gray-400 py-2 rounded-xl text-sm hover:text-white transition-all">
@@ -165,7 +165,7 @@ export default function SearchPage() {
             {loading ? 'Recherche...' : `${listings.length} résultat${listings.length !== 1 ? 's' : ''}`}
           </span>
           {hasFilters && (
-            <button onClick={clearFilters} className="text-amber-400 text-sm flex items-center gap-1 hover:text-amber-300">
+            <button onClick={clearFilters} className="text-[#00abf0] text-sm flex items-center gap-1 hover:text-amber-300">
               <X size={14} /> Effacer les filtres
             </button>
           )}

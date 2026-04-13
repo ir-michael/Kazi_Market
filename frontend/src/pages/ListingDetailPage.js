@@ -89,7 +89,7 @@ export default function ListingDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0D1117] flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-2 border-[#00abf0] border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -143,7 +143,7 @@ export default function ListingDetailPage() {
               </button>
               <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
                 {images.map((_, i) => (
-                  <button key={i} onClick={() => setImgIndex(i)} className={`w-2 h-2 rounded-full transition-all ${i === imgIndex ? 'bg-amber-400 w-4' : 'bg-white/50'}`} />
+                  <button key={i} onClick={() => setImgIndex(i)} className={`w-2 h-2 rounded-full transition-all ${i === imgIndex ? 'bg-[#00abf0] w-4' : 'bg-white/50'}`} />
                 ))}
               </div>
             </>
@@ -172,15 +172,15 @@ export default function ListingDetailPage() {
         </div>
 
         {/* Price */}
-        <div className="bg-amber-400/10 border border-amber-400/30 rounded-2xl px-5 py-3 mb-4 inline-flex items-baseline gap-2">
-          <span className="text-amber-400 font-bold text-3xl">{price}</span>
-          <span className="text-amber-400/70 font-medium">{listing.currency || 'USD'}</span>
+        <div className="bg-[#00abf0]/10 border border-[#00abf0]/30 rounded-2xl px-5 py-3 mb-4 inline-flex items-baseline gap-2">
+          <span className="text-[#00abf0] font-bold text-3xl">{price}</span>
+          <span className="text-[#00abf0]/70 font-medium">{listing.currency || 'USD'}</span>
         </div>
 
         {/* Meta info */}
         <div className="flex flex-wrap gap-3 mb-5">
           <div className="flex items-center gap-2 text-gray-400 text-sm">
-            <MapPin size={14} className="text-amber-400" />
+            <MapPin size={14} className="text-[#00abf0]" />
             {listing.location}
           </div>
           {listing.condition && (
@@ -208,8 +208,8 @@ export default function ListingDetailPage() {
           <div className="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4 mb-4">
             <h3 className="text-white font-semibold mb-2 flex items-center gap-2"><Truck size={16} className="text-blue-400" /> Frais de livraison</h3>
             <div className="space-y-1 text-sm">
-              {listing.deliveryCityFee && <p className="text-gray-300">En ville : <span className="text-amber-400 font-semibold">{new Intl.NumberFormat('fr-FR').format(listing.deliveryCityFee)} {listing.currency}</span></p>}
-              {listing.deliveryOutsideFee && <p className="text-gray-300">Hors ville : <span className="text-amber-400 font-semibold">{new Intl.NumberFormat('fr-FR').format(listing.deliveryOutsideFee)} {listing.currency}</span></p>}
+              {listing.deliveryCityFee && <p className="text-gray-300">En ville : <span className="text-[#00abf0] font-semibold">{new Intl.NumberFormat('fr-FR').format(listing.deliveryCityFee)} {listing.currency}</span></p>}
+              {listing.deliveryOutsideFee && <p className="text-gray-300">Hors ville : <span className="text-[#00abf0] font-semibold">{new Intl.NumberFormat('fr-FR').format(listing.deliveryOutsideFee)} {listing.currency}</span></p>}
             </div>
           </div>
         )}
@@ -220,9 +220,9 @@ export default function ListingDetailPage() {
             <h3 className="text-gray-400 text-xs mb-3 font-medium uppercase tracking-wider">Vendeur</h3>
             <div className="flex items-center gap-3">
               {listing.seller.avatarUrl ? (
-                <img src={listing.seller.avatarUrl} alt={listing.seller.name} className="w-12 h-12 rounded-full object-cover border-2 border-amber-400/30" />
+                <img src={listing.seller.avatarUrl} alt={listing.seller.name} className="w-12 h-12 rounded-full object-cover border-2 border-[#00abf0]/30" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-amber-400 flex items-center justify-center text-black font-bold text-lg">
+                <div className="w-12 h-12 rounded-full bg-[#00abf0] flex items-center justify-center text-black font-bold text-lg">
                   {listing.seller.name?.charAt(0)?.toUpperCase() || '?'}
                 </div>
               )}
@@ -239,7 +239,7 @@ export default function ListingDetailPage() {
               {!isOwner && (
                 <Link
                   to={`/vendeur/${listing.sellerId}`}
-                  className="px-3 py-2 border border-[#30363D] text-amber-400 rounded-xl text-xs font-semibold hover:border-amber-400/50 transition-all"
+                  className="px-3 py-2 border border-[#30363D] text-[#00abf0] rounded-xl text-xs font-semibold hover:border-[#00abf0]/50 transition-all"
                 >
                   Voir profil
                 </Link>
@@ -268,7 +268,7 @@ export default function ListingDetailPage() {
           <div className="flex gap-3 mb-4">
             <Link
               to={`/modifier-annonce/${listing.id}`}
-              className="flex-1 text-center border border-amber-400 text-amber-400 py-3 rounded-xl font-semibold text-sm hover:bg-amber-400/10 transition-all"
+              className="flex-1 text-center border border-[#00abf0] text-[#00abf0] py-3 rounded-xl font-semibold text-sm hover:bg-[#00abf0]/10 transition-all"
             >
               Modifier
             </Link>
@@ -290,7 +290,7 @@ export default function ListingDetailPage() {
               onClick={handleContact}
               disabled={contacting}
               data-testid="contact-seller-btn"
-              className="w-full flex items-center justify-center gap-2 bg-amber-400 text-black py-4 rounded-2xl font-bold text-base hover:bg-amber-300 transition-all disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 bg-[#00abf0] text-black py-4 rounded-2xl font-bold text-base hover:bg-[#00c4ff] transition-all disabled:opacity-50"
             >
               <MessageCircle size={20} />
               {contacting ? 'Connexion...' : 'Contacter le vendeur'}
@@ -307,7 +307,7 @@ export default function ListingDetailPage() {
             <select
               value={reportReason}
               onChange={e => setReportReason(e.target.value)}
-              className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl mb-3 outline-none focus:border-amber-400 text-sm"
+              className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl mb-3 outline-none focus:border-[#00abf0] text-sm"
             >
               <option value="">Raison du signalement</option>
               <option value="inappropriate">Contenu inapproprié</option>
@@ -319,7 +319,7 @@ export default function ListingDetailPage() {
               value={reportDesc}
               onChange={e => setReportDesc(e.target.value)}
               placeholder="Description (optionnel)"
-              className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl mb-3 outline-none focus:border-amber-400 text-sm resize-none h-20 placeholder-gray-600"
+              className="w-full bg-[#0D1117] border border-[#30363D] text-white px-3 py-2 rounded-xl mb-3 outline-none focus:border-[#00abf0] text-sm resize-none h-20 placeholder-gray-600"
             />
             <div className="flex gap-2">
               <button onClick={handleReport} className="flex-1 bg-red-500 text-white py-2 rounded-xl font-semibold text-sm hover:bg-red-400 transition-all">

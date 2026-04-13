@@ -1,81 +1,113 @@
-# Kazi Market - PRD
+# Kazi Market - PRD (Updated)
 
 ## Problème Original
-Marketplace pour la RDC (République Démocratique du Congo) — l'utilisateur a fourni une application React Native (Expo) + Node.js/Prisma/SQLite qui devait être portée dans l'environnement Emergent (React Web + FastAPI + MongoDB).
+Marketplace pour la RDC (République Démocratique du Congo) — application React Web + FastAPI + MongoDB.
 
 ## Architecture Technique
 - **Frontend**: React Web (Create React App + Craco + Tailwind CSS)
 - **Backend**: FastAPI + Python (MongoDB via Motor)
 - **Base de données**: MongoDB
-- **Auth**: JWT (via PyJWT + bcrypt)
-- **Stockage images**: Système de fichiers local (`/app/backend/uploads/`)
+- **Auth**: JWT (PyJWT + bcrypt)
+- **Couleur primaire**: #00abf0
 
-## Fonctionnalités Implémentées
+## Fonctionnalités Implémentées (v2)
 
-### Backend (FastAPI + MongoDB)
-- [x] Auth: register, login, me, update profile, change password
-- [x] Catégories: CRUD, seed 12 catégories par défaut
-- [x] Annonces: CRUD complet, recherche, filtres (prix, catégorie, localisation)
-- [x] Messages: Conversations, envoi/réception de messages, marquer comme lu
-- [x] Utilisateurs: Profil public, liste admin, vérification, suppression
-- [x] Upload d'images: Stockage local via /uploads
-- [x] Signalements: Création et liste (admin)
-- [x] Admin: Statistiques, gestion users/listings/reports, seed catégories
+### Design & UX
+- [x] Couleur principale #00abf0 (bleu cyan) sur toute l'app
+- [x] Design sombre professionnel (fond #0D1117)
+- [x] Mobile-first responsive
+- [x] Navigation bottom bar (mobile) + top bar (desktop)
 
-### Frontend (React Web)
-- [x] Page d'accueil: Catégories, annonces récentes, barre de recherche
-- [x] Recherche: Filtre par catégorie, prix, localisation
-- [x] Détail annonce: Carrousel d'images, vendeur, contacter, signaler, gérer
-- [x] Connexion/Inscription: Login + Register avec choix de rôle
-- [x] Ajouter annonce: Upload photos, tous les champs, livraison
-- [x] Profil: Stats, édition, mes annonces, déconnexion
-- [x] Messages: Liste conversations, chat en temps quasi-réel
-- [x] Favoris: Wishlist persistante (localStorage)
-- [x] Admin Panel: Dashboard stats, gestion users/listings/signalements
+### Devise & Localisation
+- [x] Sélecteur de devise sur l'accueil (USD / CDF / EUR)
+- [x] Conversion automatique des prix
+- [x] Persistance du choix de devise (localStorage)
+- [x] Choix de langue dans Paramètres (FR/EN/SW) — frontend seulement
+
+### Catégories (13 au total)
+- [x] Électronique, Vêtements, Alimentation, Mobilier
+- [x] Immobilier, **Maison de Location** (nouveau!)
+- [x] Véhicules, Services, Agriculture, Beauté & Santé
+- [x] Sports & Loisirs, Éducation, Autres
+
+### Formulaire Annonces — Champs Dynamiques
+- [x] Immobilier/Parcelle: avecMaison, clôture, forme, surface, longueur, largeur, titre propriété
+- [x] Maison de Location: typeConstruction, courant, eau, clôture, seuleDansCloture, sol, chambres, salles de bain, meublée
+- [x] Véhicules: marque, modèle, année, kilométrage, carburant, boîte de vitesse, couleur
+- [x] Électronique: marque, modèle, stockage, RAM, couleur
+- [x] Vêtements: taille, couleur, genre, matière, marque
+- [x] Services: typeService, disponibilité, expérience, déplacement
+- [x] Agriculture: typeProduit, unité, origine, récolte
+- [x] Alimentation: marque, unité, péremption
+- [x] Mobilier: matière, couleur, dimensions
+- [x] Beauté & Santé: marque, typeProduit
+- [x] Éducation: niveau, matière, auteur
+- [x] Upload photos: galerie + caméra directe + vidéo optionnelle (50MB max)
+
+### Messagerie (Style WhatsApp)
+- [x] Badge de notifications non lues (Navbar + bottom bar)
+- [x] Bulles de chat style WhatsApp (bleu pour moi, gris pour les autres)
+- [x] Statut lu/non lu (✓ simple = envoyé, ✓✓ = lu)
+- [x] Suppression de message (pour moi / pour tous)
+- [x] Upload photo/vidéo dans le chat
+- [x] Statut en ligne (lastSeen)
+- [x] Rafraîchissement automatique toutes les 5 secondes
+
+### Profil — Menu Complet
+- [x] Modifier profil (nom, photo caméra, téléphone, localisation)
+- [x] Changer mot de passe (avec confirmation)
+- [x] Paramètres: Langue (FR/EN/SW), Notifications toggle
+- [x] Historique, Conditions d'utilisation, Aide & Support
+- [x] Déconnexion
+- [x] Stats: annonces, favoris, statut vérifié
+
+### Inscription Améliorée
+- [x] Photo de profil dès l'inscription
+- [x] Confirmation de mot de passe
+- [x] Choix du rôle (Acheteur/Vendeur/Les deux)
+- [x] Acceptation des CGU obligatoire
+- [x] Formulaire avec champs optionnels (téléphone, localisation)
+
+### Admin Panel — Complet
+- [x] Dashboard avec statistiques (users, annonces, conversations, signalements)
+- [x] Gestion utilisateurs: vérifier, certifier (étoile), bannir/débannir, supprimer
+- [x] Gestion annonces: approuver, désactiver, mettre en vedette, supprimer, filtrer par statut
+- [x] Gestion signalements: résoudre
+- [x] Initialiser catégories par défaut
+
+## Identifiants Admin
+- Email: admin@kazimarket.com
+- Mot de passe: Admin@2024!
 
 ## Endpoints Clés
-- `POST /api/auth/register` - Inscription
-- `POST /api/auth/login` - Connexion  
-- `GET /api/auth/me` - Profil courant
-- `GET /api/categories` - Liste catégories
-- `GET /api/listings` - Liste annonces (avec filtres)
-- `POST /api/listings` - Créer annonce
-- `GET /api/listings/{id}` - Détail annonce
-- `GET /api/messages/conversations` - Mes conversations
-- `POST /api/messages/conversations` - Nouvelle conversation
-- `POST /api/messages/conversations/{id}/messages` - Envoyer message
-- `POST /api/uploads/image` - Upload image
-- `GET /api/admin/stats` - Statistiques admin
-- `POST /api/admin/seed-admin` - Créer admin par défaut
-- `POST /api/admin/seed-categories` - Créer catégories par défaut
+- POST /api/auth/register, /api/auth/login, GET /api/auth/me
+- GET/POST /api/listings, GET /api/listings/{id}
+- GET/POST /api/messages/conversations
+- POST /api/messages/conversations/{id}/messages
+- DELETE /api/messages/{id}?for_everyone=true
+- GET /api/messages/unread-count
+- POST /api/users/last-seen
+- PATCH /api/users/{id}/ban, /unban, /certify, /verify
+- PATCH /api/admin/listings/{id}/status, /feature
+- PATCH /api/admin/reports/{id}/resolve
+- POST /api/uploads/image, GET /api/categories, GET /api/admin/stats
 
-## Schéma MongoDB
-### Users
-`id, name, email, passwordHash, phone, location, role (BUYER/SELLER/BOTH/ADMIN), isVerified, avatarUrl, physicalAddress, deliveryMethod, createdAt, updatedAt`
+## Backlog / Roadmap
+### P0 (Critique)
+- [ ] Application React Native (Expo) pour Play Store
+- [ ] Page modification d'annonce (/modifier-annonce/:id)
 
-### Categories
-`id, name, slug, description, icon, color, createdAt`
+### P1 (Important)
+- [ ] WebSocket pour chat en temps réel
+- [ ] Messages vocaux (enregistrement audio)
+- [ ] Page profil vendeur public (/vendeur/:id)
+- [ ] Notifications push
 
-### Listings
-`id, title, description, price, currency, categoryId, location, images[], videoUrl, status (ACTIVE/SOLD/INACTIVE), deliveryFee, deliveryCityFee, deliveryOutsideFee, deliveryType, quantity, condition (NEW/LIKE_NEW/GOOD/FAIR), featured, sellerId, createdAt, updatedAt`
-
-### Conversations
-`id, participants[], listingId, lastMessage, createdAt, updatedAt`
-
-### Messages
-`id, content, senderId, conversationId, read, createdAt`
-
-### Reports
-`id, title, description, reportType, status, reporterId, listingId, reportedUserId, createdAt, updatedAt`
-
-## Backlog / Tâches Futures (P1/P2)
-- [ ] Système de transactions/paiements (Mobile Money, Orange Money)
-- [ ] Profil vendeur public (page `/vendeur/:id`)
-- [ ] Notifications push ou email
+### P2 (Améliorations)
+- [ ] Google/Facebook OAuth
+- [ ] Système de paiement Mobile Money (Orange/Airtel)
 - [ ] Système d'évaluation/avis vendeurs
-- [ ] Chat en temps réel (WebSocket)
-- [ ] Page modification d'annonce (`/modifier-annonce/:id`)
-- [ ] Multi-langues (Français / Swahili / Lingala)
-- [ ] Système d'abonnement/boost pour les annonces
-- [ ] Intégration Google Maps pour les localisations
-- [ ] Mode hors-ligne / PWA
+- [ ] Vérification par SMS
+- [ ] Google Maps pour les localisations
+- [ ] Multi-langues complet (Swahili/Lingala)
+- [ ] Annonces en vedette/boost payant

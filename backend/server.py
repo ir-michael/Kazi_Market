@@ -559,6 +559,34 @@ async def mark_read(conv_id: str, current_user=Depends(get_current_user)):
     return {"success": True}
 
 
+@api_router.delete("/messages/{message_id}")
+async def delete_message(message_id: str, for_everyone: bool = False, current_user=Depends(get_current_user)):
+    msg = await db.messages.find_one({"id": message_id}, {"_id": 0})
+    if not msg:
+        raise HTTPException(status_code=404, detail="Message non trouvé")
+    if msg["senderId"] != current_user["userId"] and current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès refusé")
+    if for_everyone:
+        await db.messages.update_one({"id": message_id}, {"$set": {"content": "🚫 Message supprimé", "deleted": True, "deletedAt": datetime.now(timezone.utc).isoformat()}})
+    else:
+        await db.messages.update_one({"id": message_id}, {"$set": {"deletedFor": current_user["userId"]}})
+    return {"success": True}
+
+
+@api_router.get("/messages/unread-count")
+async def get_unread_count(current_user=Depends(get_current_user)):
+    convs = await db.conversations.find({"participants": current_user["userId"]}, {"_id": 0, "id": 1}).to_list(100)
+    conv_ids = [c["id"] for c in convs]
+    count = await db.messages.count_documents({"conversationId": {"$in": conv_ids}, "senderId": {"$ne": current_user["userId"]}, "read": False})
+    return {"count": count}
+
+
+@api_router.post("/users/last-seen")
+async def update_last_seen(current_user=Depends(get_current_user)):
+    await db.users.update_one({"id": current_user["userId"]}, {"$set": {"lastSeen": datetime.now(timezone.utc).isoformat()}})
+    return {"success": True}
+
+
 # ─── USERS ROUTES ─────────────────────────────────────────────────────────────
 
 @api_router.get("/users/{user_id}")
@@ -601,6 +629,34 @@ async def delete_user(user_id: str, current_user=Depends(get_current_user)):
         raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
     await db.users.delete_one({"id": user_id})
     return {"success": True}
+
+
+@api_router.patch("/users/{user_id}/ban")
+async def ban_user(user_id: str, current_user=Depends(get_current_user)):
+    if current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+    await db.users.update_one({"id": user_id}, {"$set": {"isBanned": True, "updatedAt": datetime.now(timezone.utc).isoformat()}})
+    await db.listings.update_many({"sellerId": user_id}, {"$set": {"status": "INACTIVE"}})
+    user = await db.users.find_one({"id": user_id}, {"_id": 0, "passwordHash": 0})
+    return {"user": user}
+
+
+@api_router.patch("/users/{user_id}/unban")
+async def unban_user(user_id: str, current_user=Depends(get_current_user)):
+    if current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+    await db.users.update_one({"id": user_id}, {"$set": {"isBanned": False, "updatedAt": datetime.now(timezone.utc).isoformat()}})
+    user = await db.users.find_one({"id": user_id}, {"_id": 0, "passwordHash": 0})
+    return {"user": user}
+
+
+@api_router.patch("/users/{user_id}/certify")
+async def certify_user(user_id: str, current_user=Depends(get_current_user)):
+    if current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+    await db.users.update_one({"id": user_id}, {"$set": {"isCertified": True, "isVerified": True, "updatedAt": datetime.now(timezone.utc).isoformat()}})
+    user = await db.users.find_one({"id": user_id}, {"_id": 0, "passwordHash": 0})
+    return {"user": user}
 
 
 # ─── UPLOADS ROUTES ───────────────────────────────────────────────────────────
@@ -687,7 +743,23 @@ async def get_admin_listings(current_user=Depends(get_current_user)):
 async def admin_update_listing_status(listing_id: str, status: str, current_user=Depends(get_current_user)):
     if current_user.get("role") != "ADMIN":
         raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
-    await db.listings.update_one({"id": listing_id}, {"$set": {"status": status}})
+    await db.listings.update_one({"id": listing_id}, {"$set": {"status": status, "updatedAt": datetime.now(timezone.utc).isoformat()}})
+    return {"success": True}
+
+
+@api_router.patch("/admin/listings/{listing_id}/feature")
+async def feature_listing(listing_id: str, featured: bool = True, current_user=Depends(get_current_user)):
+    if current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+    await db.listings.update_one({"id": listing_id}, {"$set": {"featured": featured}})
+    return {"success": True}
+
+
+@api_router.patch("/admin/reports/{report_id}/resolve")
+async def resolve_report(report_id: str, current_user=Depends(get_current_user)):
+    if current_user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+    await db.reports.update_one({"id": report_id}, {"$set": {"status": "RESOLVED", "updatedAt": datetime.now(timezone.utc).isoformat()}})
     return {"success": True}
 
 
@@ -704,6 +776,7 @@ async def seed_categories(current_user=Depends(get_current_user)):
         {"id": str(uuid.uuid4()), "name": "Alimentation", "slug": "alimentation", "icon": "shopping-basket", "color": "#10B981"},
         {"id": str(uuid.uuid4()), "name": "Mobilier", "slug": "mobilier", "icon": "sofa", "color": "#F59E0B"},
         {"id": str(uuid.uuid4()), "name": "Immobilier", "slug": "immobilier", "icon": "home", "color": "#EF4444"},
+        {"id": str(uuid.uuid4()), "name": "Maison de Location", "slug": "maison-location", "icon": "key", "color": "#00abf0"},
         {"id": str(uuid.uuid4()), "name": "Véhicules", "slug": "vehicules", "icon": "car", "color": "#6366F1"},
         {"id": str(uuid.uuid4()), "name": "Services", "slug": "services", "icon": "briefcase", "color": "#14B8A6"},
         {"id": str(uuid.uuid4()), "name": "Agriculture", "slug": "agriculture", "icon": "leaf", "color": "#84CC16"},
